@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -117,10 +116,7 @@
   .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
 
   /* Voice Control Area */
-  .voice-control-box {
-    text-align: center;
-    padding: 10px 4px 6px 4px;
-  }
+  .voice-control-box { text-align: center; padding: 8px 4px 4px 4px; }
   .btn-start-rec {
     width: 100%;
     padding: 18px;
@@ -140,13 +136,8 @@
   .btn-start-rec:active { transform: scale(0.98); }
 
   /* Pocket-Safe Drag Slider to Stop Recording */
-  .stop-slider-wrap {
-    display: none;
-    margin-top: 4px;
-  }
-  .stop-slider-wrap.active {
-    display: block;
-  }
+  .stop-slider-wrap { display: none; margin-top: 4px; }
+  .stop-slider-wrap.active { display: block; }
   .rec-pulse-bar {
     display: flex;
     align-items: center;
@@ -185,9 +176,7 @@
   }
   .drag-fill {
     position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
+    top: 0; left: 0; bottom: 0;
     width: 0%;
     background: rgba(239, 68, 68, 0.25);
     pointer-events: none;
@@ -207,10 +196,8 @@
   }
   .drag-thumb {
     position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 46px;
-    height: 46px;
+    top: 4px; left: 4px;
+    width: 46px; height: 46px;
     border-radius: 50%;
     background: #ef4444;
     color: #ffffff;
@@ -226,7 +213,7 @@
   /* Locked Textarea */
   .voice-textarea {
     width: 100%;
-    min-height: 185px;
+    min-height: 180px;
     background: #0b131e;
     color: #f8fafc;
     border: 1.5px solid var(--border-subtle);
@@ -244,50 +231,76 @@
     opacity: 0.92;
     cursor: not-allowed;
   }
-  .lock-hint {
-    font-size: 12px;
-    margin-top: 6px;
-    color: var(--text-secondary);
-  }
-  .lock-hint.locked {
-    color: #fca5a5;
-    font-weight: 700;
-  }
+  .lock-hint { font-size: 12px; margin-top: 6px; color: var(--text-secondary); }
+  .lock-hint.locked { color: #fca5a5; font-weight: 700; }
 
   /* Staging Pool Items */
   .pool-item {
     background: var(--bg-card-alt);
     border: 1px solid var(--border-subtle);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 12px;
     margin-bottom: 10px;
+  }
+  .pool-item.verified {
+    border-color: var(--accent-green);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .pool-item.synced {
+    border-color: #38bdf8;
+    opacity: 0.82;
+  }
+  .pool-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .pool-meta {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--accent-teal);
     font-weight: 700;
-    margin-bottom: 4px;
   }
-  .pool-text {
-    font-size: 14.5px;
-    color: var(--text-primary);
-    line-height: 1.55;
-    word-break: break-word;
+  .pool-status-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 10px;
   }
-  .btn-del-item {
-    background: rgba(239, 68, 68, 0.15);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.35);
+  .pill-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .pill-verified { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+  .pill-synced { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+  .pool-edit-input {
+    width: 100%;
+    background: #0b131e;
+    color: #f8fafc;
+    border: 1px solid #334155;
     border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 12px;
-    cursor: pointer;
-    flex-shrink: 0;
+    padding: 8px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 54px;
   }
+  .pool-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn-mini {
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-verify { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: #10b981; }
+  .btn-verify.active { background: #10b981; color: #042f2e; }
+  .btn-del-item { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
   /* Report Textareas */
   .report-textarea {
@@ -307,9 +320,7 @@
   /* Bottom Navigation with Recording Lock */
   nav.bottom-nav {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     background: #0f1926;
     border-top: 1px solid var(--border-subtle);
     display: flex;
@@ -366,6 +377,8 @@
     box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     z-index: 120;
     display: none;
+    text-align: center;
+    max-width: 90%;
   }
 </style>
 </head>
@@ -386,13 +399,11 @@
   <section id="tab-voice" class="tab-panel active">
     <div class="card">
       <div class="voice-control-box">
-        <!-- 開始錄音按鈕（手動啟動，無語音喚醒） -->
         <button id="btnStartRec" class="btn-start-rec" onclick="startRecording()">
           <span style="font-size:22px;">🎙️</span>
           <span>開始錄音（無限時長）</span>
         </button>
 
-        <!-- 錄音中顯示：防口袋誤觸拖曳關閉滑軌 -->
         <div id="stopSliderWrap" class="stop-slider-wrap">
           <div class="rec-pulse-bar">
             <span class="red-dot"></span>
@@ -409,10 +420,10 @@
 
     <div class="card">
       <div class="card-title">
-        <span>📝 即時去贅詞整理文字框</span>
+        <span>📝 即時去贅詞與舍名轉譯文字框</span>
         <button id="btnClearBox" class="btn btn-secondary" style="padding:4px 10px;font-size:12px;" onclick="clearVoiceBox()">清空文字</button>
       </div>
-      <textarea id="voiceTextBox" class="voice-textarea" placeholder="按下「開始錄音」後可直接放入口袋連續口述。系統會即時過濾「呃、那個、嗯」等贅詞並整理進此處；結束錄音後即可解鎖編輯或存入指令暫存池。"></textarea>
+      <textarea id="voiceTextBox" class="voice-textarea" placeholder="按下「開始錄音」後可直接放入口袋連續口述。系統會即時過濾「呃、那個、嗯」等贅詞，並自動校正同音誤辨（如「批發」➔「分娩舍第8欄」）及轉換所有舍別中文名稱。"></textarea>
       <div id="lockHintText" class="lock-hint">🔓 目前可自由編輯文字；錄音期間將自動鎖定防止口袋誤觸。</div>
 
       <div style="margin-top:12px;">
@@ -430,17 +441,23 @@
         <span>📥 指令暫存池（<span id="poolCountTitle">0</span> 筆）</span>
         <button class="btn btn-danger" style="padding:5px 11px;font-size:12px;" onclick="manualClearPool()">🗑️ 手動清除</button>
       </div>
-      <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;line-height:1.5;">
-        • 系統每日早上 <b>06:00</b> 自動清空前一日暫存指令，確保每日回報乾淨獨立。<br>
-        • 目前歸屬作業日：<b id="operationalDateLabel" style="color:#34d399;">-</b>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;line-height:1.55;">
+        • 每日早上 <b>06:00</b> 自動清空前一日暫存（作業日：<b id="operationalDateLabel" style="color:#34d399;">-</b>）。<br>
+        • 下班前請逐筆核對文字、點擊「<b>確認無誤</b>」後，按下方按鈕批次寫入老闆 9 張報表。
       </div>
       <div id="stagingPoolList"></div>
+
+      <div style="margin-top:12px;">
+        <button id="btnBatchWriteSheets" class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;" onclick="batchSyncToBossSheets()">
+          📤 將「已確認無誤」指令批次寫入老闆 9 張報表
+        </button>
+      </div>
+      <div id="syncResultLog" style="margin-top:10px;font-size:13px;color:#94a3b8;line-height:1.6;"></div>
     </div>
   </section>
 
   <!-- ==================== TAB 3: 工作回報 ==================== -->
   <section id="tab-report" class="tab-panel">
-    <!-- 區塊 A：工作回報詳細版 -->
     <div class="card">
       <div class="card-title">
         <span>📄 工作回報（詳細版）</span>
@@ -449,7 +466,6 @@
       <textarea id="detailReportBox" class="report-textarea"></textarea>
     </div>
 
-    <!-- 區塊 B：工作回報精簡版（直接傳給老闆的） -->
     <div class="card">
       <div class="card-title">
         <span>📱 工作回報（精簡版・直接傳給老闆）</span>
@@ -479,9 +495,24 @@
 
 <script>
 /**
- * 若要串接 Google Apps Script 後端，請將 Web App URL 貼於此處（留空則純本地端運行）：
+ * 【設定區 1】貼上部署後的 Google Apps Script Web App URL（負責解析並寫入老闆 9 張報表）
  */
-const GAS_WEBAPP_URL = '';
+const GAS_WEBAPP_URL = 'YOUR_DEPLOYED_GAS_V3_WEBAPP_URL';
+
+/**
+ * 【設定區 2】全場舍別英文代號 ➔ 中文舍名對照字典（寫死於前端，免開後端對照表）
+ */
+const ZONE_CHINESE_MAP = {
+  'A': '配種舍',
+  'B': '懷孕舍B區',
+  'C': '懷孕舍C區',
+  'D': '待產公豬舍',
+  'P': '分娩舍',
+  'N': '保一舍',
+  'X': '保二舍',
+  'Y': '保三舍',
+  'Q': '肥一舍'
+};
 
 const STORAGE_KEY_POOL = 'dongbao_v3_staging_pool';
 const STORAGE_KEY_OP_DATE = 'dongbao_v3_operational_date';
@@ -499,10 +530,127 @@ let v3State = {
 };
 
 /* ============================================================================
- * 1. 換日線計算（每日早上 06:00 自動清空前一日暫存池）
+ * 1. 語音同音誤辨修正（防止 P8 -> 批發 等誤判）＋ 全場舍別英翻中 ＋ 去贅詞
+ * ==========================================================================*/
+function chineseNumberToArabic(cnStr) {
+  const s = String(cnStr || '').trim();
+  if (/^\d+$/.test(s)) return s;
+  const digitMap = { '零': 0, '〇': 0, '一': 1, '二': 2, '兩': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+  if (s === '十') return '10';
+  if (s.startsWith('十')) {
+    const ones = digitMap[s.slice(1)] ?? 0;
+    return String(10 + ones);
+  }
+  if (s.includes('十')) {
+    const parts = s.split('十');
+    const tens = digitMap[parts[0]] ?? 1;
+    const ones = parts[1] ? (digitMap[parts[1]] ?? 0) : 0;
+    return String(tens * 10 + ones);
+  }
+  if (s.length === 1 && digitMap[s] !== undefined) {
+    return String(digitMap[s]);
+  }
+  return s;
+}
+
+function fixPhoneticMisrecognition(text) {
+  let s = String(text || '');
+
+  // 1. 專案高頻同音詞修復：P8 -> 批發（排除「批發商/批發價/批發市場」）
+  s = s.replace(/批發(?!商|價|市場|零售)/g, 'P8');
+
+  // 2. 常見英文字母同音字 + 數字/中文數字 -> 標準英文欄號
+  // P區（批/劈/屁/皮 + 數字）
+  s = s.replace(/(?:批|劈|屁|皮)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個|箱|瓶|毫升|cc)/g, (_, num) => {
+    return 'P' + chineseNumberToArabic(num);
+  });
+
+  // N區（恩/嗯/安 + 數字）
+  s = s.replace(/(?:恩|嗯|安)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個)/g, (_, num) => {
+    return 'N' + chineseNumberToArabic(num);
+  });
+
+  // Q區（哭/庫 + 數字）
+  s = s.replace(/(?:哭|庫)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個)/g, (_, num) => {
+    return 'Q' + chineseNumberToArabic(num);
+  });
+
+  // A區（欸/唉/愛 + 數字）
+  s = s.replace(/(?:欸|唉|愛)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個)/g, (_, num) => {
+    return 'A' + chineseNumberToArabic(num);
+  });
+
+  // B區（逼/比/必 + 數字）
+  s = s.replace(/(?:逼|比|必)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個|較|例)/g, (_, num) => {
+    return 'B' + chineseNumberToArabic(num);
+  });
+
+  // C區（吸/西/希 + 數字）
+  s = s.replace(/(?:吸|西|希)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個|吮|血)/g, (_, num) => {
+    return 'C' + chineseNumberToArabic(num);
+  });
+
+  // D區（低/滴/第 + 數字，僅限前方未接舍名時避免誤改「第22欄」）
+  s = s.replace(/(?<![舍區])\b(?:低|滴)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!溫|度|包|頭|隻)/g, (_, num) => {
+    return 'D' + chineseNumberToArabic(num);
+  });
+
+  // X區（叉/埃克斯 + 數字）
+  s = s.replace(/(?:叉|埃克斯)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個)/g, (_, num) => {
+    return 'X' + chineseNumberToArabic(num);
+  });
+
+  // Y區（歪/外 + 數字）
+  s = s.replace(/(?:歪|外)\s*([0-9]+|[一二兩三四五六七八九十]{1,3})(?!包|頭|隻|次|天|個|陰|觀)/g, (_, num) => {
+    return 'Y' + chineseNumberToArabic(num);
+  });
+
+  // 3. 處理「英文字母 + 中文數字」組合，例如 P二十二 -> P22、Y一 -> Y1
+  s = s.replace(/\b([ABCDPNXYQ])\s*([一二兩三四五六七八九十]{1,3})\b/gi, (_, letter, cnNum) => {
+    return letter.toUpperCase() + chineseNumberToArabic(cnNum);
+  });
+
+  // 4. 牧場專有名詞同音修正
+  s = s.replace(/控訴/g, '控速');
+  s = s.replace(/O\s*T\s*C\s*E\s*毫升/gi, 'OTC 1毫升');
+
+  return s;
+}
+
+function convertZoneCodesToChinese(text) {
+  let s = fixPhoneticMisrecognition(text);
+
+  // 1. 轉換「單一欄號」：例如 P8 -> 分娩舍第8欄、X4 -> 保二舍第4欄、Y1 -> 保三舍第1欄、Q5 -> 肥一舍第5欄、N2 -> 保一舍第2欄、A5前 -> 配種舍第5欄前
+  s = s.replace(/\b([ABCDPNXYQ])\s*(\d+)\s*(前|後)?\b/gi, (_, zoneLetter, num, sub) => {
+    const zName = ZONE_CHINESE_MAP[zoneLetter.toUpperCase()] || zoneLetter.toUpperCase();
+    return `${zName}第${num}欄${sub || ''}`;
+  });
+
+  // 2. 轉換「純區域名稱」：例如 X區 -> 保二舍、Y區 -> 保三舍、Q區 -> 肥一舍、N區 -> 保一舍、P區 -> 分娩舍
+  s = s.replace(/([ABCDPNXYQ])\s*區/gi, (_, zoneLetter) => {
+    return ZONE_CHINESE_MAP[zoneLetter.toUpperCase()] || (zoneLetter.toUpperCase() + '區');
+  });
+
+  return s;
+}
+
+function cleanFillerWords(rawText) {
+  let s = String(rawText || '').trim();
+  if (!s) return '';
+
+  // 1. 濾除常見口語贅詞與停頓語助詞
+  s = s.replace(/(?:呃+|嗯+|啊+|喔+|哦+|那個+|這個+|就是說|然後呢|怎麼說|對了就是|算了|嗯哼)[，,、\s]*/g, '');
+  // 2. 執行同音誤辨修復（含 P8=批發 等）與英文代號轉中文舍名
+  s = convertZoneCodesToChinese(s);
+  // 3. 整理重複標點與空白
+  s = s.replace(/\s{2,}/g, '，').replace(/[，,]{2,}/g, '，').replace(/。{2,}/g, '。').trim();
+  return s;
+}
+
+/* ============================================================================
+ * 2. 換日線計算（每日早上 06:00 自動清空前一日暫存池）
  * ==========================================================================*/
 function getOperationalDateString() {
-  // 取得台灣時間，並將時間往回扣 6 小時（即凌晨 00:00~05:59 仍歸屬前一日，滿 06:00 才換新的一天）
   const now = new Date();
   const taipeiStr = now.toLocaleString('en-US', { timeZone: 'Asia/Taipei' });
   const taipeiDate = new Date(taipeiStr);
@@ -518,7 +666,6 @@ function checkAndAutoResetPoolAt6AM() {
   const savedOpDate = localStorage.getItem(STORAGE_KEY_OP_DATE);
 
   if (savedOpDate && savedOpDate !== currentOpDate) {
-    // 已跨越隔日早上 06:00，自動清空暫存池
     localStorage.setItem(STORAGE_KEY_POOL, JSON.stringify([]));
     localStorage.setItem(STORAGE_KEY_OP_DATE, currentOpDate);
     v3State.poolItems = [];
@@ -533,11 +680,11 @@ function checkAndAutoResetPoolAt6AM() {
   }
 
   document.getElementById('headerDate').textContent = '作業日期：' + currentOpDate;
-  document.getElementById('operationalDateLabel').textContent = currentOpDate + '（隔日 06:00 自動歸零）';
+  document.getElementById('operationalDateLabel').textContent = currentOpDate;
 }
 
 /* ============================================================================
- * 2. 初始化與分頁切換（錄音期間鎖定其他分頁）
+ * 3. 初始化與分頁切換（錄音期間嚴格鎖定其他分頁）
  * ==========================================================================*/
 window.addEventListener('DOMContentLoaded', () => {
   checkAndAutoResetPoolAt6AM();
@@ -546,7 +693,6 @@ window.addEventListener('DOMContentLoaded', () => {
   renderStagingPool();
   generateWorkReports();
 
-  // 每分鐘檢查一次是否剛好跨越早上 06:00
   setInterval(() => {
     if (!v3State.isRecording) {
       checkAndAutoResetPoolAt6AM();
@@ -557,7 +703,6 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function switchTab(tabName) {
-  // 錄音期間嚴格禁止切換分頁
   if (v3State.isRecording) {
     showToast('🔒 錄音中已鎖定分頁，請先向右拖曳滑桿結束錄音');
     return;
@@ -576,7 +721,6 @@ function switchTab(tabName) {
 }
 
 function setRecordingLockUI(locked) {
-  // 1. 鎖定／解鎖文字對話框與清空／存入按鈕
   const box = document.getElementById('voiceTextBox');
   box.disabled = locked;
   document.getElementById('btnClearBox').disabled = locked;
@@ -591,11 +735,10 @@ function setRecordingLockUI(locked) {
     hint.classList.remove('locked');
   }
 
-  // 2. 鎖定／解鎖其他分頁按鈕（暫存池、工作回報）
+  // 錄音期間鎖定暫存池與工作回報分頁按鈕
   document.getElementById('nav-pool').disabled = locked;
   document.getElementById('nav-report').disabled = locked;
 
-  // 3. 切換開始按鈕與拖曳關閉滑軌
   document.getElementById('btnStartRec').style.display = locked ? 'none' : 'flex';
   const sliderWrap = document.getElementById('stopSliderWrap');
   if (locked) {
@@ -605,7 +748,6 @@ function setRecordingLockUI(locked) {
     sliderWrap.classList.remove('active');
   }
 
-  // 4. 頂部狀態標籤
   const badge = document.getElementById('headerRecBadge');
   if (locked) {
     badge.textContent = '🔴 錄音鎖定中';
@@ -617,23 +759,8 @@ function setRecordingLockUI(locked) {
 }
 
 /* ============================================================================
- * 3. 無限時長手動語音輸入 ＋ 即時去贅詞整理
+ * 4. 無限時長手動語音輸入（無語音喚醒）
  * ==========================================================================*/
-function cleanFillerWords(rawText) {
-  let s = String(rawText || '').trim();
-  if (!s) return '';
-
-  // 濾除常見口語贅詞與停頓語助詞
-  s = s.replace(/(?:呃+|嗯+|啊+|喔+|哦+|那個+|這個+|就是說|然後呢|怎麼說|對了就是|算了|嗯哼)[，,、\s]*/g, '');
-  // 修正牧場常見同音字
-  s = s.replace(/控訴/g, '控速');
-  s = s.replace(/O\s*T\s*C\s*E\s*毫升/gi, 'OTC 1毫升');
-  s = s.replace(/([ABCDPNXYQ])\s+(\d+)/gi, (_, p, n) => p.toUpperCase() + n);
-  // 整理重複標點與空白
-  s = s.replace(/\s{2,}/g, '，').replace(/[，,]{2,}/g, '，').replace(/。{2,}/g, '。').trim();
-  return s;
-}
-
 function initSpeechEngine() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
@@ -644,7 +771,6 @@ function initSpeechEngine() {
   v3State.createRecognizer = () => {
     const rec = new SpeechRecognition();
     rec.lang = 'zh-TW';
-    // 設為 false 搭配 onend 自動無縫續接，實現無限時長錄音且避免 iOS Safari 長時間錄音靜默中斷
     rec.continuous = false;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
@@ -656,15 +782,11 @@ function initSpeechEngine() {
       let interimChunk = '';
       for (let i = 0; i < event.results.length; i++) {
         const txt = event.results[i][0].transcript;
-        if (event.results[i].isFinal) {
-          finalChunk += txt;
-        } else {
-          interimChunk += txt;
-        }
+        if (event.results[i].isFinal) finalChunk += txt;
+        else interimChunk += txt;
       }
 
       if (finalChunk) {
-        // 每當一句話辨識確定，立刻進行去贅詞整理並附加進已確定文本
         const cleaned = cleanFillerWords(finalChunk);
         if (cleaned) {
           const sep = v3State.committedCleanText && !/[，。！？]$/.test(v3State.committedCleanText) ? '，' : '';
@@ -672,7 +794,6 @@ function initSpeechEngine() {
         }
         v3State.liveInterimText = '';
       } else {
-        // 即時預覽也同步過濾贅詞，讓畫面即時呈現乾淨文字
         v3State.liveInterimText = cleanFillerWords(interimChunk);
       }
 
@@ -684,11 +805,9 @@ function initSpeechEngine() {
         stopRecording();
         alert('麥克風權限未開啟，請至手機「設定 ➔ Safari ➔ 麥克風」允許存取。');
       }
-      // 靜音超時 (no-speech) 或網路波動時不中斷，交由 onend 繼續無限時長錄音
     };
 
     rec.onend = () => {
-      // 若結束當下還有殘留 interim 文字，先整理併入
       if (v3State.liveInterimText) {
         const cleaned = cleanFillerWords(v3State.liveInterimText);
         if (cleaned) {
@@ -699,7 +818,6 @@ function initSpeechEngine() {
         updateVoiceBoxDisplay();
       }
 
-      // 只要使用者還沒拖曳關閉錄音，就無縫重啟實現無限時長錄音
       if (v3State.isRecording) {
         clearTimeout(v3State.restartTimer);
         v3State.restartTimer = setTimeout(() => {
@@ -725,9 +843,7 @@ function updateVoiceBoxDisplay() {
 }
 
 function startRecording() {
-  if (!v3State.createRecognizer) {
-    return alert('此瀏覽器不支援語音辨識功能');
-  }
+  if (!v3State.createRecognizer) return alert('此瀏覽器不支援語音辨識功能');
   if (v3State.isRecording) return;
 
   const box = document.getElementById('voiceTextBox');
@@ -739,7 +855,6 @@ function startRecording() {
 
   setRecordingLockUI(true);
 
-  // 啟動錄音計時器（無限時長顯示）
   clearInterval(v3State.timerInterval);
   v3State.timerInterval = setInterval(() => {
     const sec = Math.floor((Date.now() - v3State.recStartTime) / 1000);
@@ -748,7 +863,6 @@ function startRecording() {
     document.getElementById('recTimerText').textContent = `錄音進行中（${mm}:${ss}）・介面與文字框已防誤觸鎖定`;
   }, 1000);
 
-  // 必須在點擊事件同步堆疊直接啟動辨識器（iOS Safari 規範）
   try {
     v3State.recognition = v3State.createRecognizer();
     v3State.recognition.start();
@@ -765,7 +879,6 @@ function stopRecording() {
     if (v3State.recognition) v3State.recognition.stop();
   } catch (e) {}
 
-  // 結尾補上句號並解除鎖定
   if (v3State.committedCleanText && !/[。！!？?]$/.test(v3State.committedCleanText)) {
     v3State.committedCleanText += '。';
   }
@@ -775,7 +888,7 @@ function stopRecording() {
 }
 
 /* ============================================================================
- * 4. 防口袋誤觸拖曳關閉滑軌（必須向右拖曳到底才停止錄音）
+ * 5. 防口袋誤觸拖曳關閉滑軌
  * ==========================================================================*/
 function initStopDragSlider() {
   const track = document.getElementById('dragStopTrack');
@@ -789,20 +902,17 @@ function initStopDragSlider() {
     dragging = true;
     startX = clientX - thumb.offsetLeft;
   };
-
   const onMove = (clientX) => {
     if (!dragging || !v3State.isRecording) return;
     const maxLeft = track.clientWidth - thumb.clientWidth - 8;
     const nextLeft = Math.max(4, Math.min(maxLeft, clientX - startX));
     thumb.style.left = nextLeft + 'px';
     fill.style.width = ((nextLeft / maxLeft) * 100).toFixed(1) + '%';
-
     if (nextLeft >= maxLeft - 4) {
       dragging = false;
       stopRecording();
     }
   };
-
   const onEnd = () => {
     if (!dragging) return;
     dragging = false;
@@ -831,8 +941,12 @@ function clearVoiceBox() {
 }
 
 /* ============================================================================
- * 5. 指令暫存池（手動存入、刪除、手動清空、06:00 自動清空）
+ * 6. 指令暫存池（逐筆編輯、逐筆確認無誤、批次寫入老闆 9 張報表）
  * ==========================================================================*/
+function savePoolToStorage() {
+  localStorage.setItem(STORAGE_KEY_POOL, JSON.stringify(v3State.poolItems));
+}
+
 function saveToStagingPool() {
   if (v3State.isRecording) return;
   checkAndAutoResetPoolAt6AM();
@@ -851,34 +965,22 @@ function saveToStagingPool() {
     minute: '2-digit'
   });
 
-  // 支援一次多行拆分為獨立指令存入暫存池
   const lines = raw.split(/\n+/).map(l => cleanFillerWords(l)).filter(Boolean);
   lines.forEach((line, idx) => {
     v3State.poolItems.push({
       id: 'CMD-' + Date.now() + '-' + idx,
       time: nowTime,
-      text: line
+      text: line,
+      verified: false,
+      synced: false
     });
   });
 
-  localStorage.setItem(STORAGE_KEY_POOL, JSON.stringify(v3State.poolItems));
+  savePoolToStorage();
   box.value = '';
   renderStagingPool();
   generateWorkReports();
   showToast(`📥 已存入 ${lines.length} 筆指令至暫存池`);
-
-  // 若有設定後端 GAS，同步背景備份寫入
-  if (GAS_WEBAPP_URL) {
-    fetch(GAS_WEBAPP_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'appendStagingPool',
-        opDate: getOperationalDateString(),
-        items: lines
-      })
-    }).catch(() => {});
-  }
 }
 
 function renderStagingPool() {
@@ -892,75 +994,152 @@ function renderStagingPool() {
     return;
   }
 
-  listEl.innerHTML = v3State.poolItems.map((item, index) => `
-    <div class="pool-item">
-      <div style="flex:1;">
-        <div class="pool-meta">#${index + 1} ｜ 登錄時間 ${item.time}</div>
-        <div class="pool-text">${escapeHtml(item.text)}</div>
+  listEl.innerHTML = v3State.poolItems.map((item, index) => {
+    let statusClass = 'pill-pending';
+    let statusText = '待核對';
+    let cardClass = 'pool-item';
+    if (item.synced) {
+      statusClass = 'pill-synced';
+      statusText = '已寫入報表';
+      cardClass += ' synced';
+    } else if (item.verified) {
+      statusClass = 'pill-verified';
+      statusText = '已確認無誤';
+      cardClass += ' verified';
+    }
+
+    return `
+      <div class="${cardClass}">
+        <div class="pool-header">
+          <div class="pool-meta">#${index + 1} ｜ 登錄時間 ${item.time}</div>
+          <span class="pool-status-pill ${statusClass}">${statusText}</span>
+        </div>
+        <textarea class="pool-edit-input" onchange="updatePoolItemText('${item.id}', this.value)" ${item.synced ? 'disabled' : ''}>${escapeHtml(item.text)}</textarea>
+        <div class="pool-actions">
+          ${!item.synced ? `
+            <button class="btn-mini btn-verify ${item.verified ? 'active' : ''}" onclick="toggleVerifyPoolItem('${item.id}')">
+              ${item.verified ? '✅ 已確認無誤' : '☑️ 確認無誤'}
+            </button>
+          ` : ''}
+          <button class="btn-mini btn-del-item" onclick="deleteSinglePoolItem('${item.id}')">刪除</button>
+        </div>
       </div>
-      <button class="btn-del-item" onclick="deleteSinglePoolItem('${item.id}')">刪除</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
+}
+
+function updatePoolItemText(id, newVal) {
+  const target = v3State.poolItems.find(i => i.id === id);
+  if (!target) return;
+  target.text = cleanFillerWords(newVal);
+  target.verified = false;
+  savePoolToStorage();
+  renderStagingPool();
+  generateWorkReports();
+}
+
+function toggleVerifyPoolItem(id) {
+  const target = v3State.poolItems.find(i => i.id === id);
+  if (!target || target.synced) return;
+  target.verified = !target.verified;
+  savePoolToStorage();
+  renderStagingPool();
 }
 
 function deleteSinglePoolItem(id) {
   v3State.poolItems = v3State.poolItems.filter(item => item.id !== id);
-  localStorage.setItem(STORAGE_KEY_POOL, JSON.stringify(v3State.poolItems));
+  savePoolToStorage();
   renderStagingPool();
   generateWorkReports();
   showToast('已刪除該筆暫存指令');
 }
 
 function manualClearPool() {
-  if (v3State.poolItems.length === 0) {
-    showToast('暫存池目前已經是空的');
-    return;
-  }
+  if (v3State.poolItems.length === 0) return showToast('暫存池目前已經是空的');
   if (confirm('確定要手動清空目前暫存池的所有指令嗎？')) {
     v3State.poolItems = [];
-    localStorage.setItem(STORAGE_KEY_POOL, JSON.stringify([]));
+    savePoolToStorage();
     renderStagingPool();
     generateWorkReports();
+    document.getElementById('syncResultLog').innerHTML = '';
     showToast('🗑️ 指令暫存池已手動清空');
   }
 }
 
-/* ============================================================================
- * 6. 工作回報生成（詳細版 ＋ 老闆精簡版 ＋ 一鍵複製）
- * ==========================================================================*/
-function convertZoneCodesToChinese(str) {
-  return String(str || '')
-    .replace(/\bP(\d+)\b/gi, '分娩舍第$1欄')
-    .replace(/\bN(\d+)\b/gi, '保一舍第$1欄')
-    .replace(/\bQ(\d+)\b/gi, '肥一舍第$1欄');
+async function batchSyncToBossSheets() {
+  const readyItems = v3State.poolItems.filter(i => i.verified && !i.synced);
+  if (readyItems.length === 0) {
+    showToast('⚠️ 請先針對要寫入的指令點擊「確認無誤」');
+    return;
+  }
+  if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes('YOUR_DEPLOYED')) {
+    alert('尚未設定 GAS_WEBAPP_URL，請先部署 v3 後端 Code.gs 並填入網址！');
+    return;
+  }
+
+  const btn = document.getElementById('btnBatchWriteSheets');
+  const logEl = document.getElementById('syncResultLog');
+  btn.disabled = true;
+  logEl.innerHTML = `⏳ 正在將 ${readyItems.length} 筆已確認指令解析並分流寫入老闆 9 張報表...`;
+
+  try {
+    const res = await fetch(GAS_WEBAPP_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'batchWriteBossSheets',
+        opDate: getOperationalDateString(),
+        commands: readyItems.map(i => ({ id: i.id, time: i.time, text: i.text }))
+      })
+    });
+    const text = await res.text();
+    const data = JSON.parse(text);
+    if (!data.ok) throw new Error(data.error || '寫入失敗');
+
+    const syncedIdSet = new Set(readyItems.map(i => i.id));
+    v3State.poolItems.forEach(item => {
+      if (syncedIdSet.has(item.id)) item.synced = true;
+    });
+    savePoolToStorage();
+    renderStagingPool();
+
+    logEl.innerHTML = `<div style="color:#34d399;font-weight:700;margin-bottom:4px;">✅ ${data.message}</div>` +
+      (data.results || []).map(r => `<div>• <b>[${r.targetSheet}]</b> ${escapeHtml(r.summary)}</div>`).join('');
+    showToast('✅ 已批次寫入老闆報表');
+  } catch (err) {
+    logEl.innerHTML = `<span style="color:#f87171;">❌ 寫入失敗：${escapeHtml(err.message)}</span>`;
+  } finally {
+    btn.disabled = false;
+  }
 }
 
+/* ============================================================================
+ * 7. 工作回報生成（詳細版 ＋ 老闆精簡版 ＋ 一鍵複製）
+ * ==========================================================================*/
 function generateWorkReports() {
   const opDate = getOperationalDateString();
   const items = v3State.poolItems || [];
 
-  // 1. 生成【工作回報（詳細版）】
+  // 1. 工作回報（詳細版）
   let detailLines = [
     `【東寶牧場｜每日工作回報（詳細版）】`,
     `日期：${opDate}`,
     ``,
     `一、今日現場作業與巡檢明細`
   ];
-
   if (items.length === 0) {
     detailLines.push(`* （今日指令暫存池尚無登錄紀錄）`);
   } else {
     items.forEach(item => {
-      const normalized = convertZoneCodesToChinese(item.text);
-      detailLines.push(`* [${item.time}] ${normalized}`);
+      detailLines.push(`* [${item.time}] ${convertZoneCodesToChinese(item.text)}`);
     });
   }
   document.getElementById('detailReportBox').value = detailLines.join('\n');
 
-  // 2. 生成【工作回報（精簡版・直接傳給老闆）】
-  // 過濾規則：保留氣候溫控、飼料存量、離乳/分娩/配種/出售、死亡/淘汰/異常、疫苗/去勢、發情觀察；排除純內部盤點或無關瑣事
+  // 2. 工作回報（精簡版・直接傳給老闆的）
   const bossKeywords = /(氣溫|溫度|旋鈕|控速|母前料|母後料|哺乳料|人工乳|黃色|紅色|白色|配種|複配|分娩|生了|離乳|斷奶|死亡|死掉|淘汰|疫苗|施打|去勢|閹割|磨牙|出售|出欄|發情|返情|試情|弱仔|生病|異常|維修)/;
-  const excludeInternal = /(盤點資料|補耳標|補查配種日|系統測試)/;
+  const excludeInternal = /(系統測試|補查|內部盤點)/;
 
   const bossFiltered = items
     .map(i => convertZoneCodesToChinese(i.text))
@@ -969,7 +1148,6 @@ function generateWorkReports() {
   let bossLines = [
     `老闆好，今日（${opDate}）東寶牧場重點回報：`
   ];
-
   if (bossFiltered.length === 0) {
     bossLines.push(`* 今日場區作業正常，無特殊異常事項。`);
   } else {
@@ -983,10 +1161,7 @@ function generateWorkReports() {
 function copyReport(textareaId, labelName) {
   const box = document.getElementById(textareaId);
   const text = box.value;
-  if (!text.trim()) {
-    showToast('⚠️ 內容為空，無可複製文字');
-    return;
-  }
+  if (!text.trim()) return showToast('⚠️ 內容為空，無可複製文字');
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
@@ -1005,10 +1180,7 @@ function fallbackCopy(textareaEl, labelName) {
 }
 
 function escapeHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function showToast(msg) {
@@ -1016,9 +1188,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(el._t);
-  el._t = setTimeout(() => {
-    el.style.display = 'none';
-  }, 2400);
+  el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
 }
 </script>
 </body>
